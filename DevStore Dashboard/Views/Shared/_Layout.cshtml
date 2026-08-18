@@ -1,0 +1,65 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - DevStore Dashboard</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.rtl.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+            body {
+                background-color: #f8fafc;
+                font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            }
+
+            .sidebar {
+                min-height: 100vh;
+                background-color: #0f172a;
+                color: #fff;
+            }
+
+                .sidebar a {
+                    color: #94a3b8;
+                    text-decoration: none;
+                    padding: 12px 20px;
+                    display: block;
+                    border-radius: 8px;
+                    margin-bottom: 5px;
+                    font-weight: 500;
+                }
+
+                    .sidebar a:hover, .sidebar a.active {
+                        background-color: #0ea5e9;
+                        color: #fff;
+                    }
+
+            .card-stat {
+                border: none;
+                border-radius: 12px;
+                box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            }
+    </style>
+</head>
+<body>
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Sidebar Navigation -->
+            <div class="col-md-2 sidebar p-3">
+                <h3 class="text-white mb-4"><i class="fa-solid fa-store text-info me-2"></i> DevStore</h3>
+                <nav>
+                    <a asp-controller="Dashboard" asp-action="Index" class="active"><i class="fa-solid fa-chart-line me-2"></i> لوحة التحكم</a>
+                    <a asp-controller="Products" asp-action="Index"><i class="fa-solid fa-boxes-stacked me-2"></i> المنتجات</a>
+                </nav>
+            </div>
+
+            <!-- Main Content Area -->
+            <div class="col-md-10 p-4">
+                @RenderBody()
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

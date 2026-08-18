@@ -1,0 +1,92 @@
+﻿@model DevStore_Dashboard.ViewModels.DashboardViewModel
+@{
+    ViewData["Title"] = "لوحة التحكم الرئيسية";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2><i class="fa-solid fa-gauge text-primary me-2"></i> لوحة تحكم DevStore</h2>
+    <a asp-controller="Products" asp-action="Create" class="btn btn-primary"><i class="fa-solid fa-plus me-1"></i> إضافة منتج جديد</a>
+</div>
+
+<!-- بطاقات الإحصائيات KPI Cards -->
+<div class="row g-3 mb-4">
+    <div class="col-md-3">
+        <div class="card card-stat p-3 bg-white border-start border-primary border-4">
+            <div class="text-muted small">إجمالي المنتجات</div>
+            <div class="fs-3 fw-bold">@Model.TotalProducts</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card card-stat p-3 bg-white border-start border-success border-4">
+            <div class="text-muted small">الأقسام</div>
+            <div class="fs-3 fw-bold">@Model.TotalCategories</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card card-stat p-3 bg-white border-start border-warning border-4">
+            <div class="text-muted small">إجمالي الطلبات</div>
+            <div class="fs-3 fw-bold">@Model.TotalOrders</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card card-stat p-3 bg-white border-start border-info border-4">
+            <div class="text-muted small">المبيعات الإجمالية</div>
+            <div class="fs-3 fw-bold">@Model.TotalRevenue.ToString("C")</div>
+        </div>
+    </div>
+</div>
+
+<!-- الجداول والإحصائيات -->
+<div class="row g-4">
+    <div class="col-md-6">
+        <div class="card card-stat p-3 bg-white">
+            <h5 class="text-danger mb-3"><i class="fa-solid fa-triangle-exclamation me-2"></i> تنبيه منتجات منخفضة المخزون</h5>
+            <table class="table table-hover">
+                <thead>
+                    <tr>
+                        <th>المنتج</th>
+                        <th>القسم</th>
+                        <th>المتبقي</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var p in Model.LowStockProducts)
+                    {
+                        <tr>
+                            <td>@p.Name</td>
+                            <td>@p.Category?.Name</td>
+                            <td><span class="badge bg-danger">@p.StockQuantity</span></td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="card card-stat p-3 bg-white">
+            <h5 class="text-dark mb-3"><i class="fa-solid fa-clock-rotate-left me-2"></i> أحدث الطلبات</h5>
+            <table class="table table-hover">
+                <thead>
+                    <tr>
+                        <th>العميل</th>
+                        <th>التاريخ</th>
+                        <th>المبلغ</th>
+                        <th>الحالة</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var o in Model.RecentOrders)
+                    {
+                        <tr>
+                            <td>@o.CustomerName</td>
+                            <td>@o.OrderDate.ToString("yyyy-MM-dd")</td>
+                            <td>@o.TotalAmount.ToString("C")</td>
+                            <td><span class="badge bg-success">@o.Status</span></td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
